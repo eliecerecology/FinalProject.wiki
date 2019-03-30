@@ -1,10 +1,10 @@
-Welcome to the FinalProject wiki!
+# Welcome to the FinalProject wiki!
 
 An AWS user account was provided by the company where I currently work NDA OY, the I proceed to create an Elastic Map Reduce (EMR) cluster using the following steps and requirements:
-1.	Creation of S3 bucket. S3 buckets are defined as Simple Storage Service; this service provides scalability, high availability and low latency with extreme high durability. This service is organized by the creation of individual buckets where the data is stored.
+# 1.	Creation of S3 bucket. S3 buckets are defined as Simple Storage Service; this service provides scalability, high availability and low latency with extreme high durability. This service is organized by the creation of individual buckets where the data is stored.
 The steps are going into service dashboard and under the section Storage, click on S3. Then the next step is to create, name of the bucket, select the region and then access permissions. I restrict the access of the bucket to the creator or user (myself). Finally, I uploaded two files,  bootstrap.sh file contains the data to be used.
 
-2.	EMR launching. Under the services Analytics is found EMR cluster; there is a bottom to create the cluster, and then I proceed to use the “advanced options”. Here there were several steps:
+## 2.	EMR launching. Under the services Analytics is found EMR cluster; there is a bottom to create the cluster, and then I proceed to use the “advanced options”. Here there were several steps:
 -	Software configuration: in this step one picks the relevant features for the cluster, the defaults are Hadoop 2.8.5, Hive 2.3.4, Pig 0.17.0. I added Zeppelin 0.8.1, which is a Jupyter alike notebook, from which the code is deployed to control cluster operations. Finally I added Spark 2.4.0 and since this creates a Spark-Hadoop engine able to run pyspark.
 -	The next step is to define the hardware, there are options to define subnets within the cloud, and the root of the master node storage, in this case were left as default i.e. subnet default was eu-west-1b and the root volume size was 10 GB. Finally, the number of virtual instances nodes were picked, in this case two instances were used with the following features (8vCores, 15 GB RAM and 80 SSD GB). There are choices to reduce costs using each node on demand or limiting the usage per hour. Here I left the option “on-demand” as it was the default choice.
 -	This steps involves to add the non-default software packages; the first step is create a bash file where all the installation commands for specific packages are listed. I installed the following packages using this code embedded in the bash file:
